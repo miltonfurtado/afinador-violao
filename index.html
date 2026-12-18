@@ -3,93 +3,125 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b0618">
+<meta name="color-scheme" content="only dark">
 <title>Afinador de violão</title>
-<meta name="description" content="Afinador de violão pelo microfone do celular, afinação padrão Mi Lá Ré Sol Si Mi.">
+<meta name="description" content="Afinador de violão pelo microfone do celular, afinação padrão Mi Lá Ré Sol Si Mi, com visual retrô anos 80.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Audiowide&family=Figtree:wght@500;700;800&family=Permanent+Marker&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Audiowide&family=Figtree:wght@500;700;800&family=Monoton&family=Permanent+Marker&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;
---bg:light-dark(#f4f1ea,#15141a);--paper:light-dark(#fffdf8,#1f1e26);--ink:light-dark(#141414,#f1efe8);
---mute:light-dark(#55524b,#b9b5ab);--line:light-dark(#141414,#e9e6dd);
---pink:light-dark(#e0217a,#ff4fa3);--cyan:light-dark(#0a8fb3,#3fd6ff);--sun:light-dark(#f28c18,#ffb347);
---ok:light-dark(#0f8a4a,#4be38f);--warn:light-dark(#d1225f,#ff5d8f)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:only dark;
+--night:#0b0618;--night2:#1a0b33;--paper:#f3efe6;--graph:#1c1b1f;--graph2:#4a4850;
+--pink:#ff2bd6;--cyan:#22e6ff;--sun1:#ffe66d;--sun2:#ff8a3d;--sun3:#ff2bd6;
+--ink:#f6f2ff;--mute:#b9a9d9;--ok:#39ff9f;--warn:#ff3d7f}
 *{box-sizing:border-box;min-width:0}
+html{background:var(--night)}
 body{margin:0;color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip;
-background:var(--bg) repeating-linear-gradient(0deg,transparent 0 27px,color-mix(in srgb,var(--cyan) 14%,transparent) 27px 28px)}
-main{max-width:560px;margin:0 auto;padding:12px 16px 40px}
-header{position:relative;padding-top:6px}
-header svg{display:block;width:100%;height:auto;max-height:200px}
-h1{font:400 34px/1.05 Audiowide,system-ui,sans-serif;margin:4px 0 2px;letter-spacing:.5px;
-color:var(--ink);text-shadow:3px 3px 0 var(--pink),6px 6px 0 var(--cyan)}
+background:radial-gradient(120% 60% at 50% 0%,var(--night2),var(--night) 70%)}
+main{max-width:560px;margin:0 auto;padding:0 16px 48px}
+
+/* cena synthwave */
+.scene{position:relative;height:270px;margin:0 -16px;overflow:hidden;
+background:linear-gradient(#0b0618 0%,#2a0d4a 55%,#5b1366 72%,#0b0618 72.2%)}
+.stars{position:absolute;inset:0;background-image:radial-gradient(1.5px 1.5px at 12% 18%,#fff,transparent),radial-gradient(1px 1px at 30% 8%,#fff,transparent),radial-gradient(1.5px 1.5px at 68% 14%,#fff,transparent),radial-gradient(1px 1px at 84% 30%,#fff,transparent),radial-gradient(1px 1px at 50% 28%,#fff,transparent),radial-gradient(1.5px 1.5px at 92% 9%,#fff,transparent),radial-gradient(1px 1px at 6% 40%,#fff,transparent)}
+.sun{position:absolute;left:50%;top:40px;width:190px;height:190px;margin-left:-95px;border-radius:50%;
+background:linear-gradient(var(--sun1),var(--sun2) 45%,var(--sun3));
+-webkit-mask:linear-gradient(#000 52%,transparent 52% 56%,#000 56% 63%,transparent 63% 68%,#000 68% 74%,transparent 74% 80%,#000 80% 85%,transparent 85% 92%,#000 92%);
+mask:linear-gradient(#000 52%,transparent 52% 56%,#000 56% 63%,transparent 63% 68%,#000 68% 74%,transparent 74% 80%,#000 80% 85%,transparent 85% 92%,#000 92%);
+box-shadow:0 0 60px 10px rgba(255,43,214,.45);filter:drop-shadow(0 0 24px rgba(255,138,61,.6))}
+.grid{position:absolute;left:-50%;right:-50%;bottom:0;height:28%;transform-origin:50% 0;transform:perspective(220px) rotateX(58deg);
+background:linear-gradient(var(--pink) 2px,transparent 2px) 0 0/100% 22px,linear-gradient(90deg,var(--pink) 2px,transparent 2px) 50% 0/36px 100%;
+box-shadow:0 -6px 30px rgba(255,43,214,.5);opacity:.95}
+.horizon{position:absolute;left:0;right:0;top:72%;height:3px;background:var(--cyan);box-shadow:0 0 14px var(--cyan),0 0 34px var(--cyan)}
+.guitar{position:absolute;right:6px;top:18px;width:120px;height:auto;transform:rotate(16deg);filter:url(#pencil) drop-shadow(0 0 6px rgba(34,230,255,.5))}
+.title{position:absolute;left:0;right:0;bottom:8px;text-align:center}
+h1{margin:0;font:400 40px/1 Monoton,Audiowide,sans-serif;letter-spacing:2px;color:#fff;
+text-shadow:0 0 6px #fff,0 0 14px var(--pink),0 0 28px var(--pink),0 0 48px var(--pink)}
+.sub{color:var(--mute);font-size:15px;text-align:center;margin:14px 4px 0}
 p{margin:0}
-.sub{color:var(--mute);font-size:15px;margin-top:6px}
-.panel{position:relative;background:var(--paper);border:3px solid var(--line);border-radius:6px 14px 8px 16px/14px 6px 16px 8px;
-padding:16px;margin-top:18px;box-shadow:7px 7px 0 -1px var(--paper),7px 7px 0 2px var(--line)}
-.tag{position:absolute;top:-14px;left:14px;background:var(--ink);color:var(--paper);font:400 14px/1 'Permanent Marker',cursive;padding:5px 10px;transform:rotate(-2deg)}
-#note{font:400 104px/1 Audiowide,system-ui,sans-serif;text-align:center;margin-top:10px;text-shadow:4px 4px 0 color-mix(in srgb,var(--pink) 55%,transparent)}
-#oct{font-size:30px;color:var(--mute);text-shadow:none}
-#hz{text-align:center;color:var(--mute);font-size:16px;min-height:24px;margin-top:4px}
-#msg{text-align:center;font:400 24px/1.3 'Permanent Marker',cursive;min-height:34px;margin-top:8px}
-.ok{color:var(--ok)}.warn{color:var(--warn)}
-.gauge{position:relative;height:84px;margin:14px 6px 4px}
-.scale{position:absolute;inset:auto 0 0 0;height:46px;border-bottom:4px solid var(--line)}
-.scale i{position:absolute;bottom:0;width:3px;height:16px;background:var(--line);transform:translateX(-1.5px)}
-.scale i.c{height:36px;background:var(--ok);width:5px;transform:translateX(-2.5px)}
-.zone{position:absolute;bottom:0;height:46px;left:45%;width:10%;
-background:repeating-linear-gradient(-45deg,color-mix(in srgb,var(--ok) 35%,transparent) 0 4px,transparent 4px 9px)}
-#needle{position:absolute;bottom:0;left:50%;width:8px;height:80px;margin-left:-4px;border-radius:4px 4px 0 0;background:var(--ink);
-border:2px solid var(--paper);transition:left .12s linear,background .2s}
-#needle::after{content:"";position:absolute;top:-12px;left:50%;width:18px;height:18px;margin-left:-9px;border-radius:50%;background:inherit;border:2px solid var(--paper)}
-.lbl{display:flex;justify-content:space-between;color:var(--mute);font-size:14px;font-weight:700}
-.strings{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:6px}
+
+/* tela do afinador: painel neon */
+.screen{position:relative;margin-top:22px;padding:22px 16px 18px;border-radius:18px;
+background:linear-gradient(180deg,#120726,#07030f);border:2px solid var(--cyan);
+box-shadow:0 0 0 4px rgba(34,230,255,.12),0 0 22px rgba(34,230,255,.45),inset 0 0 30px rgba(255,43,214,.18)}
+.screen::after{content:"";position:absolute;inset:0;border-radius:16px;pointer-events:none;
+background:repeating-linear-gradient(0deg,rgba(255,255,255,.035) 0 1px,transparent 1px 3px)}
+.tag{position:absolute;top:-15px;left:16px;padding:4px 12px;font:400 15px/1.2 'Permanent Marker',cursive;transform:rotate(-3deg);z-index:2}
+.screen .tag{background:var(--pink);color:#fff;box-shadow:0 0 14px var(--pink)}
+#note{font:400 112px/1 Audiowide,sans-serif;text-align:center;color:#fff;
+text-shadow:0 0 4px #fff,0 0 14px var(--cyan),0 0 30px var(--cyan),5px 5px 0 rgba(255,43,214,.65)}
+#oct{font-size:30px;color:var(--pink);text-shadow:0 0 10px var(--pink)}
+#hz{text-align:center;color:var(--mute);font-size:16px;min-height:24px;margin-top:6px;font-variant-numeric:tabular-nums}
+#msg{text-align:center;font:400 25px/1.3 'Permanent Marker',cursive;min-height:36px;margin-top:8px}
+.ok{color:var(--ok);text-shadow:0 0 12px var(--ok)}.warn{color:var(--warn);text-shadow:0 0 12px var(--warn)}
+.gauge{position:relative;height:92px;margin:18px 8px 6px}
+.scale{position:absolute;inset:auto 0 0 0;height:50px;border-bottom:3px solid var(--cyan);box-shadow:0 6px 12px -6px var(--cyan)}
+.scale i{position:absolute;bottom:0;width:3px;height:16px;background:var(--cyan);transform:translateX(-1.5px);box-shadow:0 0 6px var(--cyan)}
+.scale i.c{height:42px;width:5px;transform:translateX(-2.5px);background:var(--ok);box-shadow:0 0 10px var(--ok)}
+.zone{position:absolute;bottom:0;height:50px;left:45%;width:10%;background:linear-gradient(transparent,rgba(57,255,159,.35));border-radius:6px 6px 0 0}
+#needle{position:absolute;bottom:0;left:50%;width:8px;height:88px;margin-left:-4px;border-radius:4px 4px 0 0;background:var(--mute);
+box-shadow:0 0 10px currentColor;transition:left .12s linear,background .2s;color:var(--pink)}
+#needle::after{content:"";position:absolute;top:-12px;left:50%;width:20px;height:20px;margin-left:-10px;border-radius:50%;background:inherit;box-shadow:0 0 14px #fff}
+.lbl{display:flex;justify-content:space-between;color:var(--mute);font:400 14px/1 'Permanent Marker',cursive;margin:0 4px}
+
+/* folhas de rascunho a lápis */
+.panel{position:relative;margin-top:30px;padding:24px 16px 18px;background:var(--paper);color:var(--graph);
+background-image:linear-gradient(rgba(28,27,31,.06) 1px,transparent 1px);background-size:100% 26px;
+border-radius:3px;transform:rotate(-.6deg);box-shadow:6px 8px 0 rgba(255,43,214,.55),0 0 26px rgba(34,230,255,.25)}
+.panel:nth-of-type(odd){transform:rotate(.5deg);box-shadow:-6px 8px 0 rgba(34,230,255,.55),0 0 26px rgba(255,43,214,.25)}
+.panel::before{content:"";position:absolute;inset:5px;border:2px solid var(--graph);border-radius:4px;filter:url(#pencil);pointer-events:none;opacity:.85}
+.panel .tag{background:var(--graph);color:var(--paper)}
+.panel .tag::after{content:"";position:absolute;left:-10px;right:-10px;top:-8px;height:10px;background:rgba(34,230,255,.55);transform:rotate(2deg)}
+label{display:block;font:400 18px/1.2 'Permanent Marker',cursive;margin:4px 0 8px;color:var(--graph)}
+.strings{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 button,select,input{font:inherit;color:inherit}
-button{min-height:60px;border-radius:8px;border:3px solid var(--line);background:var(--paper);font:400 22px/1.1 Audiowide,system-ui,sans-serif;cursor:pointer;
-box-shadow:4px 4px 0 var(--line);transition:transform .05s}
-button:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--line)}
-button small{display:block;font:700 12px/1.3 Figtree,sans-serif;color:var(--mute);margin-top:3px}
-button[aria-pressed=true]{background:var(--pink);color:#fff;border-color:var(--line)}
-button[aria-pressed=true] small{color:#fff}
+.strings button{position:relative;min-height:64px;border:0;background:transparent;color:var(--graph);
+font:400 24px/1.1 Audiowide,sans-serif;cursor:pointer;border-radius:6px;isolation:isolate}
+.strings button::before{content:"";position:absolute;inset:0;border:2.5px solid var(--graph);border-radius:8px 4px 9px 5px;filter:url(#pencil);z-index:-1;
+background:repeating-linear-gradient(-45deg,rgba(28,27,31,.07) 0 2px,transparent 2px 7px)}
+.strings button small{display:block;font:700 12px/1.3 Figtree,sans-serif;color:var(--graph2);margin-top:3px}
+.strings button[aria-pressed=true]{color:#fff;text-shadow:0 0 8px #fff}
+.strings button[aria-pressed=true]::before{background:var(--pink);border-color:var(--graph);box-shadow:0 0 16px var(--pink)}
+.strings button[aria-pressed=true] small{color:#fff}
+.strings button:active{transform:translate(2px,2px)}
+#auto{grid-column:1/-1;min-height:54px;font-size:16px}
+#start{position:relative;width:100%;margin-top:20px;min-height:66px;border:2px solid #fff;border-radius:14px;cursor:pointer;
+font:400 24px/1 Audiowide,sans-serif;letter-spacing:1px;color:#fff;background:linear-gradient(90deg,var(--pink),var(--sun2));
+box-shadow:0 0 18px var(--pink),0 0 40px rgba(255,138,61,.5);text-shadow:0 0 8px rgba(255,255,255,.8);z-index:1}
+#start:disabled{background:linear-gradient(90deg,#2a0d4a,#4a0f5c);border-color:var(--cyan);box-shadow:0 0 16px var(--cyan)}
+#start:active{transform:scale(.98)}
 button:focus-visible,select:focus-visible,input:focus-visible{outline:3px dashed var(--cyan);outline-offset:3px}
-#auto{grid-column:1/-1;min-height:52px;font-size:17px}
-#start{width:100%;margin-top:18px;min-height:64px;font-size:22px;color:#fff;border-color:var(--line);
-background:linear-gradient(90deg,var(--pink),var(--sun))}
-#start:disabled{opacity:.85}
-label{display:block;font-weight:800;margin-bottom:6px}
-select,input[type=number]{width:100%;min-height:52px;font-size:16px;border-radius:8px;border:3px solid var(--line);background:var(--paper);padding:0 12px}
-.row{display:grid;grid-template-columns:minmax(0,1fr) 110px;gap:10px;align-items:end}
-#micinfo{color:var(--mute);font-size:14px;margin-top:10px}
-.sk{fill:none;stroke:var(--ink);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
-.sk2{fill:none;stroke:var(--ink);stroke-width:1.1;opacity:.55;stroke-linecap:round}
-@media (prefers-reduced-motion:reduce){#needle{transition:none}button{transition:none}}
+select,input[type=number]{width:100%;min-height:52px;font:700 16px Figtree,sans-serif;color:var(--graph);
+border:2.5px solid var(--graph);border-radius:6px;background:#fffdf8;padding:0 12px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) 110px;gap:12px;align-items:end}
+#micinfo{color:var(--graph2);font-size:14px;margin-top:12px}
+footer{text-align:center;margin-top:34px;color:var(--mute);font:400 15px 'Permanent Marker',cursive}
+@media (max-width:380px){h1{font-size:32px}#note{font-size:92px}}
+@media (prefers-reduced-motion:reduce){#needle{transition:none}}
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="pencil"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="3"/><feDisplacementMap in="SourceGraphic" scale="2.6"/></filter></svg>
 <main>
-<header>
-<svg viewBox="0 0 360 170" role="img" aria-label="Esboço a lápis de um sol poente e da cabeça de um violão">
-  <defs><linearGradient id="sun" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--sun)"/><stop offset="1" stop-color="var(--pink)"/></linearGradient>
-  <clipPath id="half"><rect x="0" y="0" width="360" height="118"/></clipPath></defs>
-  <g clip-path="url(#half)"><circle cx="110" cy="118" r="78" fill="url(#sun)"/>
-  <g stroke="var(--bg)" stroke-width="5"><line x1="20" y1="72" x2="200" y2="72"/><line x1="20" y1="88" x2="200" y2="88"/><line x1="20" y1="102" x2="200" y2="102"/><line x1="20" y1="113" x2="200" y2="113"/></g></g>
-  <g class="sk2"><path d="M0 118h360"/><path d="M180 118L40 168M180 118L120 168M180 118L240 168M180 118L320 168"/><path d="M8 140h344M0 158h360"/></g>
-  <circle class="sk" cx="110" cy="118" r="78" stroke-dasharray="6 5"/>
-  <g transform="translate(232 8) rotate(14)">
-    <path class="sk" d="M30 160V64M50 160V64"/><path class="sk2" d="M33 160V64M47 160V64"/>
-    <path class="sk" d="M24 66L18 8Q40 -4 62 8L56 66Z"/><path class="sk2" d="M27 60L22 12Q40 3 58 12L53 60"/>
-    <g class="sk"><circle cx="10" cy="22" r="6"/><circle cx="8" cy="38" r="6"/><circle cx="7" cy="54" r="6"/>
-    <circle cx="70" cy="22" r="6"/><circle cx="72" cy="38" r="6"/><circle cx="73" cy="54" r="6"/>
-    <path d="M16 22h8M14 38h8M13 54h9M56 22h8M58 38h8M58 54h9"/></g>
-    <g stroke="var(--cyan)" stroke-width="1.4"><path d="M33 160L30 22M37 160L34 38M40 160L38 54M43 160L42 54M46 160L46 38M49 160L50 22"/></g>
-    <path class="sk" d="M24 70h32"/>
-  </g>
-  <g fill="var(--pink)"><path d="M300 30l3 8 8 3-8 3-3 8-3-8-8-3 8-3z"/></g><g fill="var(--cyan)"><path d="M210 18l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/></g>
-</svg>
-<h1>Afinador de violão</h1>
-<p class="sub">Afinação padrão: Mi Lá Ré Sol Si Mi. Toque uma corda de cada vez, perto do celular.</p>
+<header class="scene">
+  <div class="stars"></div>
+  <div class="sun"></div>
+  <div class="grid"></div>
+  <div class="horizon"></div>
+  <svg class="guitar" viewBox="0 0 80 190" aria-hidden="true" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M30 190V66M50 190V66"/><path d="M33 190V66M47 190V66" stroke-width="1" opacity=".6"/>
+    <path d="M24 68L18 10Q40-2 62 10L56 68Z"/><path d="M27 62L22 14Q40 5 58 14L53 62" stroke-width="1" opacity=".6"/>
+    <circle cx="10" cy="24" r="6"/><circle cx="8" cy="40" r="6"/><circle cx="7" cy="56" r="6"/>
+    <circle cx="70" cy="24" r="6"/><circle cx="72" cy="40" r="6"/><circle cx="73" cy="56" r="6"/>
+    <path d="M16 24h8M14 40h8M13 56h9M56 24h8M58 40h8M58 56h9M24 72h32"/>
+    <g stroke="#22e6ff" stroke-width="1.3"><path d="M33 190L30 24M37 190L34 40M40 190L38 56M43 190L42 56M46 190L46 40M49 190L50 24"/></g>
+    <path d="M30 100h20M30 128h20M30 152h20" stroke-width="1.2" opacity=".7"/>
+  </svg>
+  <div class="title"><h1>AFINADOR</h1></div>
 </header>
+<p class="sub">Afinação padrão: Mi Lá Ré Sol Si Mi. Toque uma corda de cada vez, perto do celular.</p>
 
-<section class="panel" aria-live="polite"><span class="tag">ouvindo o violão</span>
+<section class="screen" aria-live="polite"><span class="tag">ouvindo o violão</span>
   <div id="note">–<span id="oct"></span></div>
   <div id="hz">Toque em Começar para ligar o microfone</div>
   <div class="gauge" aria-hidden="true">
@@ -102,12 +134,12 @@ select,input[type=number]{width:100%;min-height:52px;font-size:16px;border-radiu
 </section>
 
 <section class="panel"><span class="tag">escolha a corda</span>
-  <label style="margin-top:6px">Corda</label>
+  <label>Corda</label>
   <div class="strings" id="strings"></div>
 </section>
 
 <section class="panel"><span class="tag">ajustes</span>
-  <div class="row" style="margin-top:6px">
+  <div class="row">
     <div>
       <label for="mic">Microfone</label>
       <select id="mic"><option value="">Microfone 1 (padrão)</option></select>
@@ -119,6 +151,7 @@ select,input[type=number]{width:100%;min-height:52px;font-size:16px;border-radiu
   </div>
   <p id="micinfo">A lista de microfones aparece depois que você permitir o acesso. O microfone 1 é o padrão e a sua escolha fica salva neste celular.</p>
 </section>
+<footer>afine e toque alto</footer>
 </main>
 
 <script>
